@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business AI Chatbot</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #eef2f7;
+}
+
+.chat-container {
+    width: 100%;
+    max-width: 420px;
+    height: 600px;
+    margin: 40px auto;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px #0002;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.header {
+    background: #075be8;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.header h2 {
+    margin: 0;
+}
+
+.header p {
+    margin-bottom: 0;
+    font-size: 13px;
+}
+
+#messages {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+}
+
+.message {
+    padding: 11px 14px;
+    margin: 10px 0;
+    border-radius: 12px;
+    max-width: 85%;
+    line-height: 1.5;
+}
+
+.bot {
+    background: #e9efff;
+    color: #222;
+    align-self: flex-start;
+}
+
+.user {
+    background: #075be8;
+    color: white;
+    margin-left: auto;
+}
+
+.input-area {
+    display: flex;
+    padding: 12px;
+    border-top: 1px solid #ddd;
+}
+
+input {
+    flex: 1;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+}
+
+button {
+    background: #075be8;
+    color: white;
+    border: none;
+    padding: 12px 17px;
+    margin-left: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="chat-container">
+
+    <div class="header">
+        <h2>Business Assistant</h2>
+        <p>Online | How can I help you?</p>
+    </div>
+
+    <div id="messages">
+        <div class="message bot">
+            Hello! Welcome to our business.
+            How can I help you today?
+        </div>
+    </div>
+
+    <div class="input-area">
+        <input type="text" id="userInput"
+        placeholder="Type your message..."
+        onkeydown="if(event.key==='Enter') sendMessage()">
+
+        <button onclick="sendMessage()">Send</button>
+    </div>
+
+</div>
+
+<script>
+
+function sendMessage() {
+
+    let input = document.getElementById("userInput");
+    let message = input.value.trim();
+
+    if (message === "") return;
+
+    addMessage(message, "user");
+
+    input.value = "";
+
+    setTimeout(() => {
+        let reply = getBotReply(message.toLowerCase());
+        addMessage(reply, "bot");
+    }, 500);
+}
+
+function addMessage(text, type) {
+
+    let messages = document.getElementById("messages");
+
+    let div = document.createElement("div");
+    div.className = "message " + type;
+    div.textContent = text;
+
+    messages.appendChild(div);
+    messages.scrollTop = messages.scrollHeight;
+}
+
+function getBotReply(message) {
+
+    if (message.includes("hello") ||
+        message.includes("hi")) {
+        return "Hello! Welcome. How can I help you?";
+    }
+
+    if (message.includes("price") ||
+        message.includes("cost")) {
+        return "Please tell me which product you want to know the price of.";
+    }
+
+    if (message.includes("product")) {
+        return "We have different products available. Please tell me what you need.";
+    }
+
+    if (message.includes("location") ||
+        message.includes("address")) {
+        return "Please contact our business team for the location.";
+    }
+
+    if (message.includes("contact") ||
+        message.includes("phone")) {
+        return "You can contact our team at 8092223082.";
+    }
+
+    if (message.includes("time") ||
+        message.includes("open")) {
+        return "Our business hours are Monday to Saturday, 9 AM to 7 PM.";
+    }
+
+    if (message.includes("thank")) {
+        return "You're welcome! Happy to help you.";
+    }
+
+    return "Thank you for contacting us! Please share more details so we can assist you.";
+}
+
+</script>
+
+</body>
+</html>
